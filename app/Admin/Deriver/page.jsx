@@ -100,7 +100,7 @@ console.log(res)
                     <div className="flex items-center justify-between pt-3 border-t border-neutral-200">
                       <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200 text-sm flex items-center gap-2">
                         <EyeIcon className="w-4 h-4" />
-                        <span>مشاهده جزئیات</span>
+                        <Link href={`/Admin/Deriver/${deriver.id}`}>مشاهده جزئیات</Link>
                       </button>
                     </div>
                   </div>
