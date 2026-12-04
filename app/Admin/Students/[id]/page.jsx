@@ -167,7 +167,7 @@ export default async function page({params}) {
 
               <div className="grid grid-cols-3 gap-x-2">
           <DeleteStudent />
-             <Link href={"/Admin/Students/1/Edit"} className="border py-1 border-orange-400 rounded-lg transition-all duration-200 ease-in-out hover:bg-orange-50  text-orange-400 text-center">
+             <Link href={`/Admin/Students/${res.data.student.id}/Edit`} className="border py-1 border-orange-400 rounded-lg transition-all duration-200 ease-in-out hover:bg-orange-50  text-orange-400 text-center">
               ویرایش
              </Link>
             <ChangeStatusStudent id={res.data.student.id} />

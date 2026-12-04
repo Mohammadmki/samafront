@@ -44,13 +44,19 @@ const [student,setStudent]=useState({
 useEffect(()=>{
   if(data) {
 
-  setStudent(data)
+  setStudent({...data})
 
-  setStep(data.status)
+
   }
 
 
 },[data])
+
+
+
+
+
+
 
 
     return (
@@ -65,7 +71,7 @@ useEffect(()=>{
       :
       <>
       {step=="info_completed"&&<Information setstudentid={setstudentid} setStep={setStep} setStudent={setStudent} student={student} />}
-      {step=="contract_signed"&&<ContractSigned setPaidId={setPaidId} setstep={setStep} studentid={studentid} />}
+      {!window.location.href.includes("Edit")&& step=="contract_signed"&&<ContractSigned setPaidId={setPaidId} setstep={setStep} studentid={studentid} />}
       </>
  
   

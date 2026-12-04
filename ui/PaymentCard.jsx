@@ -17,8 +17,8 @@ export default function PaymentCard({payment}) {
 
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-neutral-600">تاریخ:</span>
-                      <span className="text-neutral-900"> {new Date(payment.createdAt).toLocaleDateString("fa-IR")}</span>
+                      <span className="text-neutral-600">تاریخ سررسید:</span>
+                      <span className="text-neutral-900"> {new Date(payment.due_date).toLocaleDateString("fa-IR")}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-neutral-600">مبلغ:</span>
@@ -31,7 +31,7 @@ export default function PaymentCard({payment}) {
                     <div className="grid grid-cols-2">
 
                     <Link className="w-full text-blue-600 font-bold text-center py-1.5 border-t border-e border-neutral-200 block" href={'/'}>پرداخت</Link>
-                     <Link className="w-full text-blue-600 font-bold text-center py-1.5 border-t border-t-neutral-200 block" href={`/${Cookies.get("role")=="admin"?"Admin":"Panel"}${Cookies.get("role")=="admin"?"/Students":"/"}${payment.student_id}/${payment.id}`}>مشاهده</Link>
+                     <Link className="w-full text-blue-600 font-bold text-center py-1.5 border-t border-t-neutral-200 block" href={`/${Cookies.get("role")=="admin"?"Admin":"Panel"}${Cookies.get("role")=="admin"?"/Students/":"/"}${payment.student_id}/${payment.id}`}>مشاهده</Link>
                     </div>
                   </div>
                 </div>

@@ -11,6 +11,7 @@ export default async function page() {
 
   const res=await api.get("/student").catch(err=>ServerErrorHadnler(err))
 
+
     return (
         <div className="min-h-screen w-full px-4 py-8 text-black">
          <h1 className="sm:text-xl text-lg text-center">

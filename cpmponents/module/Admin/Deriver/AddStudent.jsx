@@ -72,6 +72,8 @@ if(res.status==200){
  
   toast.success(res.data.message)
 router.refresh()
+ setshow(false)
+
 
 }
 
@@ -79,8 +81,7 @@ router.refresh()
 
     return (
         <>
-      <button onClick={()=>setshow(true)} className="bg-blue-600 text-white px-2 py-1 rounded-lg">
-                        افزودن دانش آموز
+      <button onClick={()=>setshow(true)} className="bg-blue-600 text-white max-sm:text-sm px-1 py-1.5 md:px-2  md:py-1 rounded-lg">افزودن
                        </button>
                       {show&& <div className="w-full fixed z-[999]  h-full top-0 right-0 bg-white mx-auto overflow-y-auto text-black overflow-x-hidden ">
            <X className="text-xl text-neutral-700 absolute left-2 top-2" onClick={()=>setshow(false)} />

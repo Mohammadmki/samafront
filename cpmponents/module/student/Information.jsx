@@ -30,6 +30,14 @@ export default function Information({setStep,student,setStudent,setstudentid}) {
    }
   }
 
+   const editHandler=async()=>{
+    const res=await api.put(`student/update/${student.id}`,{...student}).catch(err=>ClientError(err,setError))
+    if(res.status==200){
+    toast.success("دانش آموز با موفقیت ویرایش شد")
+  router.back()
+   }
+  }
+
   useEffect(()=>{
     if(!student.school_id) return
     setselectedSchool(()=>school.find(i=>i.value==student.school_id))
@@ -54,7 +62,6 @@ export default function Information({setStep,student,setStudent,setstudentid}) {
         setSchool((prev)=>([...prev,{label:i.name,value:i.id,...i}]))
       })
     }
-
   }
 
 
@@ -113,8 +120,8 @@ useEffect(()=>{
           <FormInput error={error} data={student} setData={setStudent} label={"شماره تماس پدر"} type={"number"} placeholder="00000000000" name={"father_phone"} />
                     <FormInput error={error} data={student} setData={setStudent} label={"شماره تماس مادر"} type={"number"} placeholder="00000000000" name={"mother_phone"} />
             </div>
-            <button onClick={AddHandler} className="w-full bg-blue-600 text-white py-2 rounded-lg">مرحله بعد</button>
-
+           {!student.id&& <button onClick={AddHandler} className="w-full bg-blue-600 text-white py-2 rounded-lg">مرحله بعد</button>}
+{student.id&&<button onClick={editHandler} className="w-full bg-blue-600 text-white py-2 rounded-lg">ذخیره تغییرات</button>}
         </div>
     );
 }

@@ -15,7 +15,7 @@ if(pathname.includes("Login")) return
 const exitHandler=()=>{
   Cookies.remove("access_token")
   Cookies.remove("role")
-  router.push("/Login")
+  window.location.replace("/Login")
 }
 
     return (

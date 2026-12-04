@@ -182,7 +182,7 @@ const payments=await api.get(`peyment/student/${id}`).catch((err)=>ServerErrorHa
               <table className="w-full text-center">
                 <thead className="sticky top-0 ">
                   <tr className="border-b border-neutral-200 bg-white md:text-sm lg:text-base">
-                    <th className=" py-3 px-4 text-neutral-700">تاریخ</th>
+                    <th className=" py-3 px-4 text-neutral-700">تاریخ سررسید</th>
                     <th className=" py-3 px-4 text-neutral-700">نوع پرداخت</th>
                     <th className=" py-3 px-4 text-neutral-700">وضعیت</th>
                     <th className=" py-3 px-4 text-neutral-700">مبلغ</th>
@@ -190,12 +190,12 @@ const payments=await api.get(`peyment/student/${id}`).catch((err)=>ServerErrorHa
                   </tr>
                 </thead>
                 <tbody>
-                  {payments.data.payments.reverse().map((payment) => (
+                  {payments.data.payments.map((payment) => (
                     <tr key={payment.id} className="border-b border-neutral-100 hover:bg-neutral-50 transition-colors md:text-sm lg:text-base">
                    
                       <td className="py-4 px-4 text-neutral-700 flex items-center text-center">
                      
-                        {new Date(payment.createdAt).toLocaleDateString("fa-IR")}
+                        {new Date(payment.due_date).toLocaleDateString("fa-IR")}
                       </td>
                       <td className="py-4 px-4 text-neutral-700">
                     {payment.title}

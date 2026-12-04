@@ -10,11 +10,13 @@ import { XIcon } from "@phosphor-icons/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import PeymentModal from "./PeymentModal";
+import AddSemesterPeyments from "./AddSemesterPeyments";
 
 export default function Addpeyment({student_id}) {
 
     const [open, setOpen] = useState(false);
-
+ const [openSemester, setOpenSemester] = useState(false);
     const [loading,setLoading]=useState(false)
     const [error,setError]=useState(null)
     const [data,setdata]=useState({
@@ -22,10 +24,10 @@ export default function Addpeyment({student_id}) {
         student_id:student_id,
         amount:"",
         description:"",
-        traffic_percent:""
+        traffic_percent:"",
+        has_prepayment:true
     })
 
-    const router=useRouter()
 
     const addHandler=async()=>{
         setLoading(true)
@@ -37,27 +39,32 @@ export default function Addpeyment({student_id}) {
             setOpen(false)
         }
     }
+        const addSemesterHandler=async()=>{
+        setLoading(true)
+        const res=await api.post('/peyment/add-semester',{...data}).catch((err)=>ClientError(err,setError)).finally(()=>setLoading(false))
+
+        if(res.status==200){
+            toast.success("فیش ها اضافه شدند")
+            window.location.reload()
+            setOpen(false)
+        }
+    }
+
+
 
     return (
         <>
-               <button onClick={()=>setOpen(true)} className="text-white bg-blue-600  px-2 w-full md:w-fit  text-center py-2 rounded-lg">
+        <div className="flex flex-row gap-x-3 items-center justify-center">
+               <button onClick={()=>setOpen(true)} className="text-white bg-blue-600  sm:px-2 max-sm:text-sm px-1 py-1 w-fit  text-center  sm:py-2 rounded-lg ">
                 افزودن فیش جدید
               </button>
-              <div className={` ${open ? "block" : "hidden"} fixed z-[999] top-0 right-0 flex justify-center items-center w-full h-full backdrop-brightness-50 text-black overflow-y-auto`}>
-                <div className="bg-white w-full md:w-2xl h-fit p-4 rounded-lg flex flex-col gap-y-2.5 relative overflow-y-auto">
-                <XIcon className="absolute top-2 right-2 cursor-pointer" onClick={() => setOpen(false)} />
-                    <p className="text-lg text-black text-center">افزودن فیش</p>
-                    <div className="grid grid-cols-2 gap-x-2">
-                      <FormInput placeholder="عنوان" className="w-full border border-neutral-300 rounded-lg p-2 mt-4" data={data} setData={setdata} name={"title"} label={"عنوان فیش"}  />
-                    <FormInput placeholder="درصد ترافیک" className="w-full border border-neutral-300 rounded-lg p-2 mt-4" data={data} setData={setdata} name={"traffic_percent"} label={"درصد ترافیک را وارد کنید"}  />
-                    </div>
- <FormInput placeholder="مبلغ" className="w-full border border-neutral-300 rounded-lg p-2 mt-4" data={data} setData={setdata} type={"number"} name={"amount"} label={"مبلغ را وارد کنید"}  />
-                    <TextareaInput placeholder="توضیحات" className="w-full h-24 mt-4 border border-neutral-300 rounded-lg p-2" data={data} setData={setdata} name={"description"} label={"توضیحات"} type={"text"} />
-                <button disabled={loading} onClick={addHandler} className="w-full text-center rounded-lg py-2 bg-blue-600 text-white mt-2  disabled:opacity-50">
-                    ثبت فیش
-                </button>
-                </div>
-              </div>
+              <button onClick={()=>setOpenSemester(true)} className="text-white bg-blue-600  sm:px-2 max-sm:text-sm px-1 py-1 w-fit  text-center  sm:py-2 rounded-lg">
+                افزودن کل فیش ها
+              </button>
+
+        </div>
+           {open&&<PeymentModal  addHandler={addHandler} loading={loading} data={data} setOpen={setOpen} setdata={setdata} />}
+        {openSemester&&<AddSemesterPeyments  addHandler={addSemesterHandler} loading={loading} data={data} setOpen={setOpenSemester} setdata={setdata} />}
         </>
     );
 }

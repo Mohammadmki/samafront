@@ -9,6 +9,9 @@ export default async function page({params}) {
 
     const res=await api.get(`student/find/${id}`).catch((err)=>ServerErrorHadnler(err))
 
+    console.log(res
+    )
+
     return (
      <EditPage data={res.data.student} />
     );

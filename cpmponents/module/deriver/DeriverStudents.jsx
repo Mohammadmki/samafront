@@ -41,9 +41,9 @@ console.log(res)
 
 
     return (
-         <div className="bg-white mt-6 flex-1 rounded-xl shadow-sm border border-neutral-200 p-6">
+         <div className="bg-white mt-6 flex-1 rounded-xl shadow-sm border border-neutral-200 p-2 md:p-6">
                         <div className="text-lg flex flex-row justify-between w-full mb-6">
-                        <p className="text-black text-lg ">لیست دانش آموزان این راننده:</p>
+                        <p className="text-black text-sm text-nowrap md:text-lg ">لیست دانش آموزان این راننده:</p>
                       <AddStudent deriver_id={deriver_id} />
                         </div>
                       {students&&students.length>0&&pathName.includes('Admin')&&<FilterStudent />}
@@ -61,7 +61,7 @@ console.log(res)
                       </span>
                     </div>
 
-                    <Link href={`/Admin/Students/1`} className="flex items-center justify-between pt-3 border-t border-neutral-200">
+                    <Link href={`/Admin/Students/${i.id}`} className="flex items-center justify-between pt-3 border-t border-neutral-200">
                       <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200 text-sm flex items-center gap-2">
                         <EyeIcon className="w-4 h-4" />
                         <span>مشاهده جزئیات</span>

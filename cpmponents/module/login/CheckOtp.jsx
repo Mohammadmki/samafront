@@ -34,15 +34,14 @@ const router=useRouter()
 
       
       if(res.status==200){
-        console.log(res)
        toast.success('شما با موفقیت وارد شدید')
 
        Cookies.set("access_token",res.data.token,{expires:365})
 Cookies.set("role",res.data.user.role,{expires:365})
        if(res.data.user.role=="admin"){
-        router.push("/Admin")
+         window.location.replace("/Admin")
        }
-router.push('/Panel')       
+  window.location.replace('/Panel')       
       }
     }
  
